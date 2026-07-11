@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- Published by XML-WS Runtime (https://github.com/eclipse-ee4j/metro-jax-ws). Runtime's version is XML-WS Runtime 4.0.2 git-revision#0264419. --><xs:schema xmlns:tns="http://ws/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://ws/">
+
+<xs:element name="ConversionEuroToDH" type="tns:ConversionEuroToDH"></xs:element>
+
+<xs:element name="ConversionEuroToDHResponse" type="tns:ConversionEuroToDHResponse"></xs:element>
+
+<xs:element name="getCompte" type="tns:getCompte"></xs:element>
+
+<xs:element name="getCompteResponse" type="tns:getCompteResponse"></xs:element>
+
+<xs:element name="listComptes" type="tns:listComptes"></xs:element>
+
+<xs:element name="listComptesResponse" type="tns:listComptesResponse"></xs:element>
+
+<xs:complexType name="ConversionEuroToDH">
+<xs:sequence>
+<xs:element name="montant" type="xs:double"></xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="ConversionEuroToDHResponse">
+<xs:sequence>
+<xs:element name="return" type="xs:double"></xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="getCompte">
+<xs:sequence>
+<xs:element name="code" type="xs:int"></xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="getCompteResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:compte" minOccurs="0"></xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="compte">
+<xs:sequence>
+<xs:element name="code" type="xs:int"></xs:element>
+<xs:element name="dateCreation" type="xs:dateTime" minOccurs="0"></xs:element>
+<xs:element name="solde" type="xs:double"></xs:element>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="listComptes">
+<xs:sequence></xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="listComptesResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:compte" minOccurs="0" maxOccurs="unbounded"></xs:element>
+</xs:sequence>
+</xs:complexType>
+</xs:schema>

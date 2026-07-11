@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example</groupId>
+    <artifactId>ws-client</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>ws-client</name>
+    <description>Client SOAP Java qui consomme le web service de la banque</description>
+
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <jaxws.version>4.0.2</jaxws.version>
+    </properties>
+
+    <dependencies>
+        <!-- Runtime JAX-WS necessaire pour executer le client SOAP -->
+        <dependency>
+            <groupId>com.sun.xml.ws</groupId>
+            <artifactId>jaxws-rt</artifactId>
+            <version>${jaxws.version}</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Genere le Stub (classes proxy) a partir du WSDL : equivalent
+                 de l'outil wsimport. Les classes sont produites dans
+                 target/generated-sources/wsimport -->
+            <plugin>
+                <groupId>com.sun.xml.ws</groupId>
+                <artifactId>jaxws-maven-plugin</artifactId>
+                <version>${jaxws.version}</version>
+                <executions>
+                    <execution>
+                        <id>wsimport-from-wsdl</id>
+                        <goals>
+                            <goal>wsimport</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <!-- Le WSDL (et son XSD) est stocke dans src/main/resources/wsdl -->
+                    <wsdlDirectory>${project.basedir}/src/main/resources/wsdl</wsdlDirectory>
+                    <wsdlFiles>
+                        <wsdlFile>BanqueWS.wsdl</wsdlFile>
+                    </wsdlFiles>
+                    <packageName>client.stub</packageName>
+                    <keep>true</keep>
+                </configuration>
+            </plugin>
+
+            <!-- Permet de lancer le client avec : mvn exec:java -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.5.0</version>
+                <configuration>
+                    <mainClass>client.ClientSOAP</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
